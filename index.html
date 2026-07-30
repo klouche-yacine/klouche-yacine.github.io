@@ -1,517 +1,195 @@
-<!DOCTYPE HTML>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title> yacine klouche |portfolio </title>
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta charset="UTF-8">
-	<link rel="icon" href="static/images/logos.png"
-	
-	
-	<!-- Font -->
-	
-	<link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700%7CAllura" rel="stylesheet">
-	
-	<!-- Stylesheets -->
-	
-	<link href="static/common-css/bootstrap.css" rel="stylesheet">
-	
-	<link href="static/common-css/ionicons.css" rel="stylesheet">
-	
-	<link href="static/common-css/fluidbox.min.css" rel="stylesheet">
-	
-	<link href="static/Portfolio2_css/styles.css" rel="stylesheet">
-	
-	<link href="static/Portfolio2_css/responsive.css" rel="stylesheet">
-	
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klouche Yacine — AI &amp; Software Engineer</title>
+<meta name="description" content="Klouche Yacine — AI and software engineer. Deep learning for record linkage, Flutter mobile applications, Java backend services.">
+<link rel="icon" href="static/images/logos.png">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#16181d; --muted:#5c6370; --line:#e3e6ea;
+    --card:#f7f8fa; --accent:#1f6feb; --code:#eef1f5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#232a33;
+      --card:#161b22; --accent:#589bff; --code:#1c2230;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 24px}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{padding:72px 0 40px; border-bottom:1px solid var(--line)}
+  h1{margin:0 0 6px; font-size:clamp(28px,5vw,40px); letter-spacing:-.02em; line-height:1.15}
+  .role{margin:0 0 18px; color:var(--muted); font-size:clamp(15px,2.4vw,18px); font-weight:500}
+  .intro{margin:0; max-width:62ch}
+  .avail{
+    display:inline-block; margin-top:20px; padding:6px 13px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line); font-size:13.5px; color:var(--muted);
+  }
+  .avail b{color:var(--fg); font-weight:600}
+
+  section{padding:44px 0; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{
+    margin:0 0 22px; font-size:13px; text-transform:uppercase;
+    letter-spacing:.11em; color:var(--muted); font-weight:600;
+  }
+
+  .proj{padding:22px 0; border-top:1px solid var(--line)}
+  .proj:first-of-type{border-top:0; padding-top:0}
+  .proj h3{margin:0 0 4px; font-size:19px; letter-spacing:-.01em}
+  .proj .ctx{margin:0 0 10px; font-size:13.5px; color:var(--muted)}
+  .proj p{margin:0 0 12px; max-width:64ch}
+  .tags{display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none}
+  .tags li{
+    font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    padding:5px 9px; border-radius:5px; background:var(--code); color:var(--muted);
+  }
+
+  .metrics{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px; margin:14px 0; padding:0; list-style:none;
+  }
+  .metrics li{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:13px 15px}
+  .metrics b{display:block; font-size:21px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .metrics span{font-size:12.5px; color:var(--muted)}
+
+  .skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:22px}
+  .skills h4{margin:0 0 7px; font-size:14px}
+  .skills p{margin:0; color:var(--muted); font-size:14.5px}
+
+  .edu p{margin:0 0 4px}
+  .edu .sub{color:var(--muted); font-size:14.5px}
+
+  footer{padding:36px 0 64px; color:var(--muted); font-size:14.5px}
+  footer .links{display:flex; flex-wrap:wrap; gap:18px; margin-bottom:14px}
+</style>
 </head>
 <body>
-	
-	<section class="intro-section">
-		<div class="container">
-		
-			<div class="heading-wrapper">
-				<div class="row">
-					<div class="col-sm-6 col-md-6 col-lg-4">
-						<div class="info">
-							<i class="icon ion-ios-location-outline"></i>
-							<div class="right-area">
-								<h5>oran-akid_lotfi</h5>
-								<h5>citeè bouhadiba 104 logoment hai akid lotfi </h5>
-							</div><!-- right-area -->
-						</div><!-- info -->
-					</div><!-- col-sm-4 -->
-					
-					<div class="col-sm-6 col-md-6 col-lg-4">
-						<div class="info">
-							<i class="icon ion-ios-telephone-outline"></i>
-							<div class="right-area">
-								<h5>0796253912</h5>
-								<h6>SAT - FRI,8AM - 9PM</h6>
-							</div><!-- right-area -->
-						</div><!-- info -->
-					</div><!-- col-sm-4 -->
-					
-					<div class="col-sm-6 col-md-6 col-lg-4">
-						<div class="info">
-							<i class="icon ion-ios-chatboxes-outline"></i>
-							<div class="right-area">
-								<h5>nobicho2002@gmail.com</h5>
-								<h6>AFTER 24 HOURS/</h6>
-							</div><!-- right-area -->
-						</div><!-- info -->
-					</div><!-- col-sm-4 -->
-				</div><!-- row -->
-			</div><!-- heading-wrapper -->
-			
-		
-			<div class="intro">
-				<div class="row">
-				
-					<div class="col-sm-8 col-md-4 col-lg-3">
-						<div class="profile-img margin-b-30"><img src="static/images/XYQH6663.JPG"></div>
-					</div><!-- col-sm-8 -->
-					
-					<div class="col-sm-10 col-md-5 col-lg-6">		
-							<h2><b>Klouche Yacine</b></h2>
-							<h4 class="font-yellow">Student . Programeur . Gamer . Developper.</h4>
-							<ul class="information margin-tb-30">
-								<li><b class="font-yellow">BORN : </b>18/ 5/5/2002 </li>
-								<li><b class="font-yellow">EMAIL</b> : nobicho2002@gmail.com </li>
-								<li><b class="font-yellow">MARITAL STATUS</b> : in love whit my self </li>
-							</ul>
-							<ul class="social-icons">
-								<li><a href="https://www.snapchat.com/add/yacinou2002"target="_blank"><i class="ion-social-snapchat"></i></a></li>
-								<li><a href="https://www.instagram.com/"target="_blank"><i class="ion-social-instagram"></i></a></li>
-								<li><a href="https://web.facebook.com/?_rdc=1&_rdr"target="_blank"><i class="ion-social-facebook"></i></a></li>
-								<li><a href="https://twitter.com/home?lang=en"target="_blank"><i class="ion-social-twitter"></i></a></li>
-								<li><a href="https://github.com/"target="_blank"><i class="ion-social-github"></i></a></li>
-							</ul>
-					</div><!-- col-sm-8 -->
-					
-					<div class="col-sm-10 col-md-3 col-lg-3">
-						<a class="downlad-btn fa fa-download" href="static/CV/klouche-C.V.pdf" download='cv' >Download CV</a>
-					</div><!-- col-lg-2 -->
-			
-				</div><!-- row -->
-			
-			</div><!-- intro -->
-		</div><!-- container -->
-	</section><!-- intro-section -->
-	
-	
-	<section class="about-section section">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 center-text">
-					<div class="heading ">
-						<h3><b>About me</b></h3>
-						<h6 class="font-lite-black"><b>PROFESSIENEL PATH</b></h6>
-					</div>
-				</div><!-- col-sm-3 -->
-				<div class="col-sm-12 col-md-6">
-					<p class="margin-b-30 couleur"> </p>salut...
-					bon je m'appelle klouche djedid yacine j'ai 18 , étudiant chez IGMO-ES_senia , 1anneé MI(math&info);je me specialise dans les domaine suivants: 
-					programeur,web-designe,gaming,developpeur,les systemes d'exploitation de telephone ....
-					pour plus d'information veuillez nous contacter.. .
-					merci pour votre visite .
-								 soyer les bienvenus . .</p>
-				</div><!-- col-sm-6 -->
-				<div class="col-sm-12 col-md-6">
-					<p class="margin-b-50"> </p> j'aimerais devenir un developpeur et un programeur dans le domaine du systeme d'exploitation de telephone iso-android
-					je maitrise le langauge c pour le moment mais avec le temps je maitreserais les autres ....
-						notre but vous rendre satisfait et heureux ...
-						   tarvaille dur pour avoirs des resultat satisfaites. </p>
-				</div><!-- col-sm-6 -->
-				
-				<div class="col-sm-12" id="counter">
-					<div class="row" >
-				
-						<div class="col-sm-6 col-md-6 col-lg-3">
-							<div class="counter margin-b-50">
-								<h1 class="title"><b><span class="counter-value" data-duration="200" data-count="1">0</span></b></h1>
-								<h5 class="desc"><b>Coder Degrees</b></h5>
-							</div><!-- counter -->
-						</div><!-- col-md-3-->
-						
-						<div class="col-sm-6 col-md-6 col-lg-3">
-							<div class="counter margin-b-50">
-								<h1 class="title"><b><span class="counter-value" data-duration="400" data-count="01">0</span></b></h1>
-								<h5 class="desc"><b>Project Completed</b></h5>
-							</div><!-- counter -->
-						</div><!-- col-md-3-->
-						
-						<div class="col-sm-6 col-md-6 col-lg-3">
-							<div class="counter margin-b-50">
-								<h1 class="title"><b><span class="counter-value" data-duration="700" data-count="00">0</span></b></h1>
-								<h5 class="desc"><b>Satisfied Clients</b></h5>
-							</div><!-- counter -->
-						</div><!-- col-md-3-->
-						
-						<div class="col-sm-6 col-md-6 col-lg-3">
-							<div class="counter margin-b-50">
-								<h1 class="title"><b><span class="counter-value" data-duration="1000" data-count="00">0</span></b></h1>
-								<h5 class="desc"><b>Finished Projects</b></h5>
-							</div><!-- counter -->
-						</div><!-- col-md-3-->
-					
-					</div><!-- row-->
-				</div><!-- col-sm-12 -->
-				
-			</div><!-- row -->
-		</div><!-- container -->
-	</section><!-- about-section -->
-	
-	<section class="experience-section section center-text">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12">
-					<div class="heading">
-						<h3><b>Work Experience</b></h3>
-						<h6 class="font-lite-black"><b>FUTUR-JOBS</b></h6>
-					</div>
-				</div><!-- col-sm-3 -->
-				
-				<div class="col-sm-12">
-					<div class="experience margin-b-50">
-						<h4><b>JUNIOR PROJECT MANAGER</b></h4>
-						<h5 class="font-yellow"><b> SYSTEME-TELEPHONIQUE  </b></h5>
-						<h6 class="font-lite-black margin-t-10"> DECEMBER 2018 - PRESENT</h6>
-						<p class="margin-tb-30"> dans notre monde, ces derniers temps un phenomen qui a apparut , et a change notre methode de vie, le telephone mobile qui se caracterise
-							 d'un systeme d'exploitation ,  cette technologie a ete developpe et plusieurs type du systeme d'exploitation qui on apparut comme
-							  systeme android et systeme ios , systeme nokia Os , systeme blackberry Os , systeme bada  ..... .
-							- Un système d'exploitation mobile est un système d'exploitation conçu pour fonctionner sur un appareil mobile. Ce type 
-							de système d'exploitation se concentre entre autres sur la gestion de la connectivité sans fil et celle des différents types d'interface.
-							les systemes telephonique que represente les systemes d'exploitaton du telepohone 
-							 </p>
-						<ul class="list margin-b-30">
-							<li><span>Les deux principaux systèmes en 2019 sont Android et iOS.</span></li>
-							<li><span>Le système d'exploitation offre une suite de services généraux facilitant la création et l'utilisation de logiciels applicatifs.</span></li>
-							<li><span>le langauge utilise pour creé le systeme d'exploitation est java script & C++ .</span></li>
-						</ul>
-					</div><!-- experience -->
-					
-					<div class="experience margin-b-50">
-						<h4><b>GAMING-DEVLOPPER/WEB DEVELOPER</b></h4>
-						<h5 class="font-yellow"><b>WEB-DESIGN & GAME DESIGNE</b></h5>
-						<h6 class="font-lite-black margin-t-10"> JANUARY 2019 - FEBRUARY 2020 </h6>
-						<p class="margin-tb-30">La conception Web est le processus de création de sites Web. Il englobe plusieurs aspects différents, y compris la mise en page Web,
-							 la production de contenu et la conception graphique. Bien que les termes conception et développement Web soient souvent utilisés de manière interchangeable, 
-							la conception Web est techniquement un sous-ensemble de la catégorie plus large du développement Web.
-							Les sites Web sont créés à l'aide d'un langage de balisage appelé HTML. Les concepteurs Web créent des pages Web à l'aide de balises HTML qui définissent
-							 le contenu et les métadonnées de chaque page. La disposition et l'apparence des éléments d'une page Web sont généralement définies à l'aide de CSS ou 
-							 de feuilles de style en cascade. Par conséquent, la plupart des sites Web incluent une combinaison de code HTML et CSS qui définit la façon dont chaque
-							  page apparaîtra dans un navigateur. </p>
-						<ul class="list">
-							<li><span>HTML est un language qui est utilise pour creé le site web.</span></li>
-							<li><span>CSS est un autre language  qui est uitilie pour le design du site web . </span></li>
-							<li><span>Web design encompasses many different skills and disciplines in the production and maintenance of websites</span></li>
-						</ul>
-					</div><!-- experience -->
-					
-				</div><!-- col-sm-9 -->
-			</div><!-- row -->
-		</div><!-- container -->
-	</section><!-- experience-section -->
-	
-	<section class="portfolio-section section center-text">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12">
-					<div class="heading">
-						<h3><b>Portfolio</b></h3>
-						<h6 class="font-lite-black"><b>MY WORK</b></h6>
-					</div>
-				</div><!-- col-sm-12 -->
-				
-				<div class="col-sm-12">
-					<div class="portfolioFilter clearfix margin-b-80">
-						<a href="#" data-filter="*" class="current"><b>ALL</b></a>
-						<a href="#" data-filter=".web-design"><b>WEB DESIGN</b></a>
-						<a href="#" data-filter=".gaming"><b>GAMING</b></a>
-						<a href="#" data-filter=".app-developper"><b>APP DEVELOPER</b></a>
-						<a href="#" data-filter=".design-studio"><b> DESIGN STUDIO </b></a>
-						<a href="#" data-filter=".extra"><b>ADD EXTRA CATEGORIES </b></a>
-					</div><!-- portfolioFilter -->
-				</div><!-- col-sm-8 -->
-			</div><!-- row -->
-			
-			<div class="portfolioContainer margin-b-50">
-				
-				<div class="p-item web-design">
-					<a href="static/images/web-designe/images1.jpeg" data-fluidbox>
-						<img src="static/images/web-designe/images1.jpeg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item gaming">
-					<a href="static/images/gaming/1k3j3zqp.jpeg" data-fluidbox>
-						<img src="static/images/gaming/1k3j3zqp.jpeg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item web-design">
-					<a href="static/images/web-designe/image2.jpeg" data-fluidbox>
-						<img src="static/images/web-designe/image2.jpeg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item app-developper">
-					<a class="img" href="static/images/app-devlopper/app-devlopper2.jpg" data-fluidbox>
-						<img src="static/images/app-devlopper/app-devlopper2.jpg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item web-design">
-					<a href="static/images/web-designe/images3.jpeg"data-fluidbox>
-						<img src="static/images/web-designe/images3.jpeg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item  web-design">
-					<a href="static/images/web-designe/web-design-creation-site-web.jpg" data-fluidbox>
-						<img src="static/images/web-designe/web-design-creation-site-web.jpg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item  gaming">
-					<a href="static/images/gaming/game-design-development-benefits-blazing-fast-performance-1280x720-nc.jpg" data-fluidbox>
-						<img src="static/images/gaming/game-design-development-benefits-blazing-fast-performance-1280x720-nc.jpg" alt=""></a>
-				</div><!-- p-item -->
-					
-				<div class="p-item app-developper">
-					<a href="static/images/app-devlopper/app-devlopper1.jpg" data-fluidbox>
-						<img src="static/images/app-devlopper/app-devlopper1.jpg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item web-design ">
-					<a href="static/images/web-designe/images (3).jpeg" data-fluidbox>
-						<img src="static/images/web-designe/images (3).jpeg" alt=""></a>
-				</div><!-- p-item -->
-				
-				<div class="p-item gaming">
-					<a href="static/images/gaming/images.jpeg" data-fluidbox>
-						<img src="static/images/gaming/images.jpeg" alt=""></a>
-			     </div><!-- p-item -->
-			 		
-			    <div class="p-item design-studio">
-					<a href="static/images/designstudio/image22.jpg" data-fluidbox>
-				     	<img src="static/images/designstudio/image22.jpg" alt=""></a>
-		        </div><!-- p-item -->
+<div class="wrap">
 
-		        <div class="p-item app-developper">
-			        <a href="static/images/app-devlopper/app-devlopper33.jpg" data-fluidbox>
-			           	<img src="static/images/app-devlopper/app-devlopper33.jpg" alt=""></a>
-	            </div><!-- p-item -->
+  <header>
+    <h1>Klouche Yacine</h1>
+    <p class="role">AI &amp; Software Engineer — Deep Learning, Mobile &amp; Backend</p>
+    <p class="intro">
+      MSc in Information Systems &amp; Web Technologies, Université d'Oran 1 Ahmed Ben Bella.
+      I build machine-learning systems and the applications around them — from training and
+      evaluating neural models to shipping the mobile and backend software that uses them.
+    </p>
+    <span class="avail"><b>Open to work</b> · remote engineering roles</span>
+  </header>
 
-	     	    <div class="p-item design-studio">
-					<a href="static/images/designstudio/image11.jpg" data-fluidbox>
-			 		     <img src="static/images/designstudio/image11.jpg" alt=""></a>
-	            </div><!-- p-item -->
+  <section>
+    <h2>Selected projects</h2>
 
-			
-			</div><!-- portfolioContainer -->
-		</div><!-- container -->
-	</section><!-- portfolio-section -->
-	
-	
-	<section class="education-section section">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 center-text">
-					<div class="heading">
-						<h3><b>Education</b></h3>
-						<h6 class="font-lite-black"><b>ACADEMIC CAREER</b></h6>
-					</div>
-				</div><!-- col-sm-3 -->
-				
-				<div class="col-sm-12">
-				
-					<div class="education-wrapper margin-b-50">
-						<div class="education right">
-							<h4><b>MASTER DEGREE IN SCIENCE</b></h4>
-							<h5 class="font-yellow"><b> IGMO-ES_senia - SCIENCE & INFORMATIQUE </b></h5>
-							<h6 class="font-lite-black margin-t-10">GRADUATED IN  JUIN 2024 (4 YEARS)</h6>
-							<p class="margin-t-30"> ayont une grande vocation pour l'informatique et tres atiré par les differenteés avanceés en ce domaine , 
-								a cette effet je vous adress un tracé d'un c.v de connaisance, je m'interesse a la manipulation,les recherches et participations 
-							 en informatique , d'autre part m'applique a les systemes d'exploitations, la programation, les jeux videos et les designs des jeux (gaming)
-							        souhait d'elargir mes connaissances et competances et apprendre d'aventage et abotire a une carrier specialisé dans cette ere de vitesse </p>
-						</div><!-- education -->
-						
-						<div class="education left">
-							<h4><b>SYSTEME-TELEPHONIQUE</b></h4>
-							<h5 class="font-yellow"><b> SYSTEME-D'EXPLOITATION </b></h5>
-							<p class="margin-t-30">  dans ce domaine j'ai appris les bases essentiels , ces languages de programation , ces types,
-								 son histoite et son histoire de devloppement, j'ai récu l'aide d'apres mon club team open mind , je les remercies , ses a cause de vous 
-								que je suis ici . </p>
-						</div><!-- education -->
-						
-						<div class="education right">
-							<h4><b>CLUB-SIENTIFIC </b></h4>
-							<h5 class="font-yellow"><b>TEAM OPEN MIND</b></h5>
-							<p class="margin-t-30"> c est un club sientific que se constitu d'une belle famille , son but de aprrendre et partage 
-								le max des information dans le doomaine informatique, ce groupe se constitu de plusieurs groupe, chaque groupe a sa mission comme 
-							goupr multimedia,design,administratif..... ,
-						j'ai rejoins le groupe de app-developpement et gaming et j'amerais apprendre ces domaines dans le futur ..... 
-					                                         merci .   </p>
-						</div><!-- education -->
-					</div><!-- education-wrapper -->
-				</div><!-- col-sm-9 -->
-			</div><!-- row -->
-		</div><!-- container -->
-		
-	</section><!-- education-section -->
-	
-	
-	
-	
-	<section class="skills-section section">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 center-text">
-					<div class="heading">
-						<h3><b>Technical Skills</b></h3>
-						<h6 class="font-lite-black"><b>I'M GOOD AT</b></h6>
-					</div>
-				</div><!-- col-sm-12 -->
-			
-				<div class="col-sm-12 col-md-6">
-					<h4><b>HTML & CSS</b></h4>
-					<h6 class="expert">AMATEUR</h6>
-					
-					<p class="margin-tb-30">Les concepteurs Web créent des pages Web à l'aide de balises HTML qui définissent
-						le contenu et les métadonnées de chaque page. La disposition et l'apparence des éléments d'une page Web sont généralement définies à l'aide de CSS ou 
-						de feuilles de style en cascade. Par conséquent, la plupart des sites Web incluent une combinaison de code HTML et CSS qui définit la façon dont chaque
-						 page apparaîtra dans un navigateur. .</p>
-						
-					<div class="line-progress margin-b-20" data-prog-percent=".20"><div></div>
-						<p class="progress-title"><b>HTML</b></p></div>
-					
-					<div class="line-progress margin-b-50" data-prog-percent=".30"><div></div>
-						<p class="progress-title"><b>CSS</b></p></div>
+    <div class="proj">
+      <h3><a href="https://github.com/klouche-yacine/Record-Linkage-PFE-">Record Linkage with Siamese Neural Networks</a></h3>
+      <p class="ctx">MSc thesis · Python, PyTorch</p>
+      <p>
+        Entity resolution — deciding whether two database records describe the same real-world
+        thing. A comparative study of 11 Siamese architectures across 3 datasets and 4 loss
+        functions, with Optuna hyperparameter search, MLflow tracking, and evaluation on a
+        holdout domain the models never trained on.
+      </p>
+      <ul class="metrics">
+        <li><b>0.950</b><span>composite, Amazon–Google</span></li>
+        <li><b>0.988</b><span>cross-domain holdout</span></li>
+        <li><b>+9 pts</b><span>F1 over TF-IDF baseline</span></li>
+        <li><b>44</b><span>tracked experiments</span></li>
+      </ul>
+      <ul class="tags">
+        <li>PyTorch</li><li>Optuna</li><li>MLflow</li><li>scikit-learn</li><li>pandas</li><li>Gradio</li>
+      </ul>
+    </div>
 
-				</div><!-- col-md-6 -->
-				
-				<div class="col-sm-12 col-md-6">
-					<h4><b>GAMING & SYSTEME TELEPHONIQUE</b></h4>
-					<h6 class="expert">AMATEUR</h6>
-					
-					<p class="margin-tb-30">Un système d’exploitation, abrégé parfois SE, (ou Operating System en anglais
-						, que l’on rencontre souvent sous l’abréviation OS) représente l’ensemble des programmes qui pilote
-						 les différents composants (disque dur, écran, processeur, mémoire etc…) de l’appareil informatique
-						  et lui permet donc de fonctionner	Il permet donc de faire l’interface entre l’utilisateur 
-						et le matériel informatique. Il est d’ailleurs chargé en premier lors du démarrage de l’appareil..</p>
-						
-					<div class="line-progress margin-b-20" data-prog-percent=".30"><div></div>
-						<p class="progress-title"><b>GAME-DESGN</b></p></div>
-					
-					<div class="line-progress margin-b-50" data-prog-percent=".20"><div></div>
-						<p class="progress-title"><b>PROGRAMING-CODING</b></p></div>
-						
-						
+    <div class="proj">
+      <h3><a href="https://github.com/klouche-yacine/Application-agence-de-voyage">Travel Agency App</a></h3>
+      <p class="ctx">BSc final project · Flutter, Firebase</p>
+      <p>
+        A travel-booking mobile application. Email authentication, destination and hotel
+        browsing, date-range selection, and booking requests stored in Cloud Firestore — plus
+        an admin section that publishes offers with image upload to Firebase Storage.
+      </p>
+      <ul class="tags">
+        <li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Firestore</li><li>Firebase Storage</li>
+      </ul>
+    </div>
 
-				</div><!-- col-md-6 -->
-				
-				 <div class=" col-lg-2">
+    <div class="proj">
+      <h3><a href="https://github.com/klouche-yacine/App-To-Do-List">To-Do List</a></h3>
+      <p class="ctx">Flutter, Material 3</p>
+      <p>
+        Task-management interface: authentication screens, a scroll-aware floating action
+        button driven by scroll notifications, reusable card widgets, and a seeded Material 3
+        colour scheme.
+      </p>
+      <ul class="tags">
+        <li>Flutter</li><li>Dart</li><li>Material 3</li>
+      </ul>
+    </div>
 
-				 </div class="col-lg-8">
-				 
-				   </div class="col-lg-2">
-				
-					<div class="line-progress margin-b-50" data-prog-percent=".25"><div></div>
-					  <p class="progress-title-center"><b> JAVA-SCRIPT </b></p>
+    <div class="proj">
+      <h3><a href="https://github.com/klouche-yacine/WebServiceProject1">Employee Management Service</a></h3>
+      <p class="ctx">Java, JAX-WS</p>
+      <p>
+        A JavaFX desktop client consuming a SOAP web service, with SQLite persistence through
+        JDBC — a full client / service / database split.
+      </p>
+      <ul class="tags">
+        <li>Java</li><li>JavaFX</li><li>JAX-WS</li><li>SOAP</li><li>SQLite</li><li>JDBC</li>
+      </ul>
+    </div>
+  </section>
 
-			</div><!-- row -->
-		</div><!-- container -->
-	</section><!-- skills-section -->
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h4>Machine learning</h4>
+        <p>PyTorch, scikit-learn, Optuna, MLflow, pandas, NumPy. Siamese encoders, CNN, LSTM/BiLSTM, attention and Transformer architectures; contrastive and triplet metric learning; cross-validation, bootstrap confidence intervals, cross-domain evaluation.</p>
+      </div>
+      <div>
+        <h4>Mobile</h4>
+        <p>Flutter and Dart, Firebase Authentication, Cloud Firestore, Firebase Storage, Material Design.</p>
+      </div>
+      <div>
+        <h4>Backend &amp; data</h4>
+        <p>Java, JAX-WS SOAP services, JDBC, SQL and SQLite, Python. HTML and CSS.</p>
+      </div>
+      <div>
+        <h4>Tooling</h4>
+        <p>Git, experiment tracking and reproducible pipelines, Linux and macOS command line.</p>
+      </div>
+    </div>
+  </section>
 
-	
-	<section class="radial-progress-section section">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-6 col-md-6 col-lg-2">
-					<div class="radial-prog-area margin-b-30">
-						<div class="radial-progress" data-prog-percent=".30"  style="stroke: black;">
-							<div></div>
-							<h6 class="progress-title">HTML5 & CSS3</h6>
-						</div>
-					</div><!-- radial-prog-area-->
-				</div><!-- col-sm-6-->
-			
-				<div class="col-sm-6 col-md-6 col-lg-2">
-					<div class="radial-prog-area margin-b-30">
-						<div class="radial-progress" data-prog-percent=".30">
-							<div></div>
-							<h6 class="progress-title">GAME-DESGN</h6>
-						</div>
-					</div><!-- radial-prog-area-->
-				</div><!-- col-sm-6-->
-				
-				<div class="col-sm-6 col-md-6 col-lg-3">
-					<div class="radial-prog-area margin-b-30">
-						<div class="radial-progress" data-prog-percent=".97">
-							<div></div>
-							<h6 class="progress-title">C++ & C </h6>
-						</div>
-					</div><!-- radial-prog-area-->
-				</div><!-- col-sm-6-->
-				
-				<div class="col-sm-6 col-md-6 col-lg-2">
-					<div class="radial-prog-area margin-b-50">
-						<div class="radial-progress" data-prog-percent=".10">
-							<div></div>
-							<h6 class="progress-title"> C-SHARP & C# </h6>
-						</div>
-					</div><!-- radial-prog-area-->
-				</div><!-- col-sm-6-->
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <p><b>MSc — Information Systems &amp; Web Technologies</b></p>
+      <p class="sub">Université d'Oran 1 Ahmed Ben Bella · thesis on deep learning for record linkage</p>
+      <p style="margin-top:16px"><b>BSc — Computer Science</b></p>
+      <p class="sub">Université d'Oran 1 Ahmed Ben Bella · final project: Flutter travel-booking application</p>
+    </div>
+  </section>
 
-				<div class="col-sm-6 col-md-6 col-lg-2">
-					<div class="radial-prog-area margin-b-50">
-						<div class="radial-progress" data-prog-percent=".25">
-							<div></div>
-							<h6 class="progress-title"> JAVA_SCRIPT </h6>
-						</div>
-					</div><!-- radial-prog-area-->
-				</div><!-- col-sm-6-->
-			
-			</div><!-- row -->
-		</div><!-- container -->
-	</section><!-- radial-progress-section -->
+  <footer>
+    <div class="links">
+      <a href="https://github.com/klouche-yacine">GitHub</a>
+    </div>
+    <div>Oran, Algeria · available remotely</div>
+  </footer>
 
-	<section class="quoto-section center-text">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12">
-					<i class="icon ion-quote"></i>
-					<h3 class="font-yellow"><b>There is no secret to seccess</b></h3>
-					<h3><b>It is the result of preparation, <span class="font-yellow">Hard work</span>,
-					and learnign from the failure and our will of getting up and keeping the hard work .</b></h3>
-					<h3> <b> don't lose hope,<span class="font-yellow">belive in your self and you will succesed</span>  </b></h3>
-				</div><!-- col-sm-12 -->
-			</div><!-- row -->
-		</div><!-- container -->
-	</section><!-- quoto-section -->
-	
-	<footer>
-		<p class="copyright">
-			<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-			Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="ion-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib.</a> <br> je vous remercie pour votre visite
-			<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-		</p>
-	</footer>
-	
-	
-	<!-- SCIPTS -->
-	
-	<script src="static/common-js/jquery-3.2.1.min.js"></script>
-	
-	<script src="static/common-js/tether.min.js"></script>
-	
-	<script src="static/common-js/bootstrap.js"></script>
-	
-	<script src="static/common-js/isotope.pkgd.min.js"></script>
-	
-	<script src="static/common-js/jquery.waypoints.min.js"></script>
-	
-	<script src="static/common-js/progressbar.min.js"></script>
-	
-	<script src="static/common-js/jquery.fluidbox.min.js"></script>
-	
-	<script src="static/common-js/scripts.js"></script>
-	
+</div>
 </body>
 </html>
