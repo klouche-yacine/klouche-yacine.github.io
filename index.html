@@ -1,195 +1,573 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klouche Yacine — AI &amp; Software Engineer</title>
-<meta name="description" content="Klouche Yacine — AI and software engineer. Deep learning for record linkage, Flutter mobile applications, Java backend services.">
-<link rel="icon" href="static/images/logos.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klouche Djedid Yacine — Developer</title>
+<meta name="description" content="Developer — web, mobile and machine learning. Python, Flutter, FastAPI. Master's in Information Systems &amp; Web Technologies. Oran, Algeria.">
+<meta name="author" content="Klouche Djedid Yacine">
+<meta property="og:title" content="Klouche Djedid Yacine — Developer">
+<meta property="og:description" content="Machine learning systems in Python, cross-platform apps in Flutter. Record linkage engine at F1 0.930.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://klouche-yacine.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
-  :root{
-    --bg:#ffffff; --fg:#16181d; --muted:#5c6370; --line:#e3e6ea;
-    --card:#f7f8fa; --accent:#1f6feb; --code:#eef1f5;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#232a33;
-      --card:#161b22; --accent:#589bff; --code:#1c2230;
-    }
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--bg); color:var(--fg);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:820px; margin:0 auto; padding:0 24px}
-  a{color:var(--accent); text-decoration:none}
-  a:hover{text-decoration:underline}
+:root{
+  --bg:#08070d;
+  --bg-soft:#0f0d18;
+  --card:rgba(255,255,255,.035);
+  --stroke:rgba(255,255,255,.09);
+  --text:#f2f0f7;
+  --muted:#9d98b3;
+  --c1:#7c3aed;   /* violet */
+  --c2:#ec4899;   /* pink   */
+  --c3:#06b6d4;   /* cyan   */
+  --c4:#f59e0b;   /* amber  */
+  --grad:linear-gradient(115deg,var(--c1),var(--c2) 45%,var(--c4) 75%,var(--c3));
+  --max:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--c2);color:#fff}
 
-  header{padding:72px 0 40px; border-bottom:1px solid var(--line)}
-  h1{margin:0 0 6px; font-size:clamp(28px,5vw,40px); letter-spacing:-.02em; line-height:1.15}
-  .role{margin:0 0 18px; color:var(--muted); font-size:clamp(15px,2.4vw,18px); font-weight:500}
-  .intro{margin:0; max-width:62ch}
-  .avail{
-    display:inline-block; margin-top:20px; padding:6px 13px; border-radius:999px;
-    background:var(--card); border:1px solid var(--line); font-size:13.5px; color:var(--muted);
+/* ---------- animated background ---------- */
+.bg-wrap{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.b1{width:52vw;height:52vw;background:var(--c1);top:-14vw;left:-10vw;animation:drift1 22s ease-in-out infinite}
+.b2{width:44vw;height:44vw;background:var(--c2);top:28vh;right:-14vw;animation:drift2 26s ease-in-out infinite}
+.b3{width:40vw;height:40vw;background:var(--c3);bottom:-14vw;left:18vw;animation:drift3 30s ease-in-out infinite;opacity:.35}
+.b4{width:26vw;height:26vw;background:var(--c4);top:62vh;left:-6vw;animation:drift2 24s ease-in-out infinite reverse;opacity:.3}
+@keyframes drift1{50%{transform:translate(14vw,10vh) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-12vw,-8vh) scale(1.2)}}
+@keyframes drift3{50%{transform:translate(8vw,-12vh) scale(.85)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:radial-gradient(ellipse at 50% 0%,transparent 0%,var(--bg) 72%),
+             linear-gradient(180deg,rgba(8,7,13,.35),rgba(8,7,13,.9));}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(18px,5vw,48px);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(8,7,13,0);border-bottom:1px solid transparent;
+  transition:background .3s,border-color .3s;
+}
+nav.scrolled{background:rgba(8,7,13,.72);border-bottom-color:var(--stroke)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:26px;list-style:none}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;position:relative}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--grad);transition:width .25s;border-radius:2px}
+.navlinks a:hover{color:var(--text)}
+.navlinks a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.5rem;cursor:pointer;line-height:1}
+
+/* ---------- layout ---------- */
+section{max-width:var(--max);margin:0 auto;padding:clamp(70px,10vh,120px) clamp(20px,5vw,32px);position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--c3);margin-bottom:16px;
+}
+.eyebrow::before{content:'';width:26px;height:2px;background:var(--grad);border-radius:2px}
+h2{font-family:'Space Grotesk';font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-bottom:14px}
+.lead{color:var(--muted);max-width:62ch;font-size:1.02rem}
+
+/* ---------- hero ---------- */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,60px);align-items:center}
+.photo-wrap{position:relative;width:clamp(190px,20vw,270px);aspect-ratio:1;flex:none}
+.photo-wrap::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;background:var(--grad);
+  background-size:200% auto;animation:shift 7s linear infinite;filter:blur(2px);opacity:.9;
+}
+.photo-wrap::after{
+  content:'';position:absolute;inset:-22px;border-radius:50%;background:var(--grad);
+  filter:blur(46px);opacity:.4;z-index:-1;
+}
+.photo{
+  position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:5px solid var(--bg);display:block;
+}
+.photo-fallback{
+  position:relative;width:100%;height:100%;border-radius:50%;border:5px solid var(--bg);
+  display:grid;place-items:center;background:var(--bg-soft);
+}
+.photo-fallback span{
+  font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.6rem,6vw,4rem);letter-spacing:-.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  padding:7px 15px;border-radius:999px;border:1px solid var(--stroke);
+  background:var(--card);font-size:.8rem;color:var(--muted);margin-bottom:26px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.6rem,8.2vw,5.4rem);line-height:.98;letter-spacing:-.045em;margin-bottom:8px}
+.h1-grad{background:var(--grad);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 7s linear infinite}
+@keyframes shift{to{background-position:220% center}}
+.role{font-family:'Space Grotesk';font-size:clamp(1.05rem,3vw,1.6rem);font-weight:500;color:var(--muted);margin-bottom:24px;letter-spacing:-.01em}
+.role b{color:var(--text);font-weight:600}
+.hero-p{max-width:56ch;color:var(--muted);font-size:1.06rem;margin-bottom:34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:46px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 24px;border-radius:12px;
+  font-weight:600;font-size:.92rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;
+  border:1px solid transparent;
+}
+.btn-p{background:var(--grad);background-size:180% auto;color:#fff;box-shadow:0 8px 28px -10px var(--c1)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--c2);background-position:right center}
+.btn-s{background:var(--card);border-color:var(--stroke);color:var(--text)}
+.btn-s:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+.metrics{display:flex;flex-wrap:wrap;gap:clamp(22px,5vw,56px)}
+.metric strong{display:block;font-family:'Space Grotesk';font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;letter-spacing:-.03em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric span{font-size:.8rem;color:var(--muted)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:18px}
+.card{
+  background:var(--card);border:1px solid var(--stroke);border-radius:18px;
+  padding:clamp(20px,3vw,28px);position:relative;overflow:hidden;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s,background .28s;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:opacity .3s;
+  background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+.card:hover{transform:translateY(-5px);background:rgba(255,255,255,.06)}
+.card:hover::before{opacity:1}
+
+/* projects */
+.projects{grid-template-columns:1fr}
+.proj-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.proj-title{font-family:'Space Grotesk';font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;letter-spacing:-.02em}
+.proj-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--stroke);color:var(--muted);white-space:nowrap}
+.stack{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:4px 10px;border-radius:7px;
+  background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.28);color:#c4b5fd}
+.card ul{list-style:none;display:grid;gap:9px}
+.card li{position:relative;padding-left:20px;color:var(--muted);font-size:.94rem}
+.card li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--grad)}
+.card li b{color:var(--text);font-weight:600}
+.result{
+  display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:9px 15px;border-radius:11px;
+  background:linear-gradient(90deg,rgba(6,182,212,.14),rgba(124,58,237,.14));
+  border:1px solid rgba(6,182,212,.3);font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#67e8f9;
+}
+
+/* skills */
+.skills{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.skill-h{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:1.02rem;margin-bottom:14px}
+.ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:.95rem;background:var(--grad);flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:.79rem;padding:5px 11px;border-radius:8px;background:rgba(255,255,255,.05);
+  border:1px solid var(--stroke);color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.tag:hover{color:var(--text);border-color:rgba(236,72,153,.45);background:rgba(236,72,153,.1)}
+
+/* timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--c1),var(--c2),var(--c4),transparent)}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-30px;top:7px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--c2);box-shadow:0 0 0 4px rgba(236,72,153,.14)}
+.tl-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.tl-role{font-family:'Space Grotesk';font-weight:600;font-size:1.08rem;letter-spacing:-.01em}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--c4);white-space:nowrap}
+.tl-org{color:var(--c3);font-size:.9rem;margin-bottom:10px}
+.tl-item ul{list-style:none;display:grid;gap:7px}
+.tl-item li{position:relative;padding-left:18px;color:var(--muted);font-size:.92rem}
+.tl-item li::before{content:'▸';position:absolute;left:0;color:var(--c2)}
+.tl-item li b{color:var(--text);font-weight:600}
+
+/* two-col */
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.lang-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--stroke)}
+.lang-row:last-child{border-bottom:0}
+.lang-row span:first-child{font-weight:500}
+.level{font-family:'JetBrains Mono',monospace;font-size:.74rem;padding:3px 10px;border-radius:999px;
+  background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.3);color:#fcd34d}
+
+/* contact */
+#contact{text-align:center}
+#contact .eyebrow{justify-content:center}
+.contact-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:34px;text-align:left}
+.cc{display:flex;align-items:center;gap:13px;padding:17px 19px;border-radius:15px;background:var(--card);
+  border:1px solid var(--stroke);text-decoration:none;color:var(--text);transition:transform .22s,border-color .22s,background .22s}
+.cc:hover{transform:translateY(-3px);border-color:rgba(236,72,153,.45);background:rgba(255,255,255,.06)}
+.cc small{display:block;color:var(--muted);font-size:.74rem;margin-bottom:1px}
+.cc b{font-size:.86rem;font-weight:600;word-break:break-all}
+.cc-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;transition:transform .22s}
+.cc:hover .cc-ico{transform:scale(1.08)}
+.cc-ico svg{width:21px;height:21px;fill:#fff}
+.i-mail{background:linear-gradient(135deg,#ea4335,#fbbc05)}
+.i-icloud{background:linear-gradient(135deg,#3693f3,#7c3aed)}
+.i-gh{background:linear-gradient(135deg,#333,#6e5494)}
+.i-li{background:linear-gradient(135deg,#0a66c2,#06b6d4)}
+.i-wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+
+/* inline social row in hero */
+.socials{display:flex;gap:10px;margin-bottom:34px}
+.soc{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--stroke);transition:transform .22s,border-color .22s,background .22s}
+.soc svg{width:19px;height:19px;fill:var(--muted);transition:fill .22s}
+.soc:hover{transform:translateY(-3px);border-color:rgba(236,72,153,.5);background:rgba(255,255,255,.07)}
+.soc:hover svg{fill:var(--text)}
+
+footer{text-align:center;padding:34px 20px 46px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--stroke);margin-top:20px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .hero-grid .badge{align-self:center}
+  .hero-p,.role{margin-left:auto;margin-right:auto}
+  .cta,.socials,.metrics{justify-content:center}
+  .photo-wrap{order:-1;margin-bottom:26px}
+}
+@media(max-width:760px){
+  .navlinks{
+    position:fixed;inset:56px 0 auto 0;flex-direction:column;gap:0;
+    background:rgba(10,9,17,.97);backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--stroke);padding:8px 0;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
   }
-  .avail b{color:var(--fg); font-weight:600}
-
-  section{padding:44px 0; border-bottom:1px solid var(--line)}
-  section:last-of-type{border-bottom:0}
-  h2{
-    margin:0 0 22px; font-size:13px; text-transform:uppercase;
-    letter-spacing:.11em; color:var(--muted); font-weight:600;
-  }
-
-  .proj{padding:22px 0; border-top:1px solid var(--line)}
-  .proj:first-of-type{border-top:0; padding-top:0}
-  .proj h3{margin:0 0 4px; font-size:19px; letter-spacing:-.01em}
-  .proj .ctx{margin:0 0 10px; font-size:13.5px; color:var(--muted)}
-  .proj p{margin:0 0 12px; max-width:64ch}
-  .tags{display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none}
-  .tags li{
-    font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    padding:5px 9px; border-radius:5px; background:var(--code); color:var(--muted);
-  }
-
-  .metrics{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:12px; margin:14px 0; padding:0; list-style:none;
-  }
-  .metrics li{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:13px 15px}
-  .metrics b{display:block; font-size:21px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
-  .metrics span{font-size:12.5px; color:var(--muted)}
-
-  .skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:22px}
-  .skills h4{margin:0 0 7px; font-size:14px}
-  .skills p{margin:0; color:var(--muted); font-size:14.5px}
-
-  .edu p{margin:0 0 4px}
-  .edu .sub{color:var(--muted); font-size:14.5px}
-
-  footer{padding:36px 0 64px; color:var(--muted); font-size:14.5px}
-  footer .links{display:flex; flex-wrap:wrap; gap:18px; margin-bottom:14px}
+  .navlinks.open{max-height:340px}
+  .navlinks li{width:100%}
+  .navlinks a{display:block;padding:13px 26px;font-size:.95rem}
+  .navlinks a::after{display:none}
+  .burger{display:block}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <h1>Klouche Yacine</h1>
-    <p class="role">AI &amp; Software Engineer — Deep Learning, Mobile &amp; Backend</p>
-    <p class="intro">
-      MSc in Information Systems &amp; Web Technologies, Université d'Oran 1 Ahmed Ben Bella.
-      I build machine-learning systems and the applications around them — from training and
-      evaluating neural models to shipping the mobile and backend software that uses them.
-    </p>
-    <span class="avail"><b>Open to work</b> · remote engineering roles</span>
-  </header>
-
-  <section>
-    <h2>Selected projects</h2>
-
-    <div class="proj">
-      <h3><a href="https://github.com/klouche-yacine/Record-Linkage-PFE-">Record Linkage with Siamese Neural Networks</a></h3>
-      <p class="ctx">MSc thesis · Python, PyTorch</p>
-      <p>
-        Entity resolution — deciding whether two database records describe the same real-world
-        thing. A comparative study of 11 Siamese architectures across 3 datasets and 4 loss
-        functions, with Optuna hyperparameter search, MLflow tracking, and evaluation on a
-        holdout domain the models never trained on.
-      </p>
-      <ul class="metrics">
-        <li><b>0.950</b><span>composite, Amazon–Google</span></li>
-        <li><b>0.988</b><span>cross-domain holdout</span></li>
-        <li><b>+9 pts</b><span>F1 over TF-IDF baseline</span></li>
-        <li><b>44</b><span>tracked experiments</span></li>
-      </ul>
-      <ul class="tags">
-        <li>PyTorch</li><li>Optuna</li><li>MLflow</li><li>scikit-learn</li><li>pandas</li><li>Gradio</li>
-      </ul>
-    </div>
-
-    <div class="proj">
-      <h3><a href="https://github.com/klouche-yacine/Application-agence-de-voyage">Travel Agency App</a></h3>
-      <p class="ctx">BSc final project · Flutter, Firebase</p>
-      <p>
-        A travel-booking mobile application. Email authentication, destination and hotel
-        browsing, date-range selection, and booking requests stored in Cloud Firestore — plus
-        an admin section that publishes offers with image upload to Firebase Storage.
-      </p>
-      <ul class="tags">
-        <li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Firestore</li><li>Firebase Storage</li>
-      </ul>
-    </div>
-
-    <div class="proj">
-      <h3><a href="https://github.com/klouche-yacine/App-To-Do-List">To-Do List</a></h3>
-      <p class="ctx">Flutter, Material 3</p>
-      <p>
-        Task-management interface: authentication screens, a scroll-aware floating action
-        button driven by scroll notifications, reusable card widgets, and a seeded Material 3
-        colour scheme.
-      </p>
-      <ul class="tags">
-        <li>Flutter</li><li>Dart</li><li>Material 3</li>
-      </ul>
-    </div>
-
-    <div class="proj">
-      <h3><a href="https://github.com/klouche-yacine/WebServiceProject1">Employee Management Service</a></h3>
-      <p class="ctx">Java, JAX-WS</p>
-      <p>
-        A JavaFX desktop client consuming a SOAP web service, with SQLite persistence through
-        JDBC — a full client / service / database split.
-      </p>
-      <ul class="tags">
-        <li>Java</li><li>JavaFX</li><li>JAX-WS</li><li>SOAP</li><li>SQLite</li><li>JDBC</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills">
-      <div>
-        <h4>Machine learning</h4>
-        <p>PyTorch, scikit-learn, Optuna, MLflow, pandas, NumPy. Siamese encoders, CNN, LSTM/BiLSTM, attention and Transformer architectures; contrastive and triplet metric learning; cross-validation, bootstrap confidence intervals, cross-domain evaluation.</p>
-      </div>
-      <div>
-        <h4>Mobile</h4>
-        <p>Flutter and Dart, Firebase Authentication, Cloud Firestore, Firebase Storage, Material Design.</p>
-      </div>
-      <div>
-        <h4>Backend &amp; data</h4>
-        <p>Java, JAX-WS SOAP services, JDBC, SQL and SQLite, Python. HTML and CSS.</p>
-      </div>
-      <div>
-        <h4>Tooling</h4>
-        <p>Git, experiment tracking and reproducible pipelines, Linux and macOS command line.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <div class="edu">
-      <p><b>MSc — Information Systems &amp; Web Technologies</b></p>
-      <p class="sub">Université d'Oran 1 Ahmed Ben Bella · thesis on deep learning for record linkage</p>
-      <p style="margin-top:16px"><b>BSc — Computer Science</b></p>
-      <p class="sub">Université d'Oran 1 Ahmed Ben Bella · final project: Flutter travel-booking application</p>
-    </div>
-  </section>
-
-  <footer>
-    <div class="links">
-      <a href="https://github.com/klouche-yacine">GitHub</a>
-    </div>
-    <div>Oran, Algeria · available remotely</div>
-  </footer>
-
+<div class="bg-wrap">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="blob b3"></div><div class="blob b4"></div>
 </div>
+<div class="grain"></div>
+
+<nav id="nav">
+  <a href="#hero" class="logo">KY<span>.</span></a>
+  <ul class="navlinks" id="menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+ <div class="hero-grid">
+  <div>
+  <div class="badge"><span class="dot"></span> Open to remote opportunities</div>
+  <h1>Klouche Djedid<br><span class="h1-grad">Yacine</span></h1>
+  <p class="role"><b>Developer</b> — Web, Mobile &amp; Machine Learning</p>
+  <p class="hero-p">
+    I build machine learning systems in Python and cross-platform applications in Flutter.
+    My Master's thesis was a record linkage engine that reached an <b>F1 of 0.930</b> against a
+    0.839 baseline, served through a FastAPI service.
+  </p>
+  <div class="cta">
+    <a class="btn btn-p" href="#projects">View projects →</a>
+    <a class="btn btn-s" href="CV_Klouche_Yacine_EN.pdf" download>↓ Download CV</a>
+  </div>
+  <div class="socials">
+    <a class="soc" href="https://github.com/klouche-yacine" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+    </a>
+    <a class="soc" href="https://linkedin.com/in/yacine-klouche" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+    </a>
+    <a class="soc" href="https://wa.me/213796253912" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.26-.47-2.4-1.48-.89-.8-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.62-.24-.37a9.78 9.78 0 0 1-1.5-5.23c0-5.4 4.42-9.8 9.84-9.8a9.8 9.8 0 0 1 9.83 9.81c0 5.4-4.42 9.82-9.84 9.82ZM20.5 3.49A11.75 11.75 0 0 0 12.05 0C5.57 0 .3 5.26.3 11.72c0 2.07.54 4.08 1.57 5.86L.2 24l6.57-1.72a11.8 11.8 0 0 0 5.28 1.34h.01c6.48 0 11.75-5.26 11.75-11.72a11.63 11.63 0 0 0-3.44-8.3Z"/></svg>
+    </a>
+    <a class="soc" href="mailto:kloucheyassine@icloud.com" aria-label="Email" title="Email">
+      <svg viewBox="0 0 24 24"><path d="M22 4H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 2L12 12.2 2.4 6h19.2ZM2 18V7.4l9.5 6.1c.3.2.7.2 1 0L22 7.4V18H2Z"/></svg>
+    </a>
+  </div>
+  <div class="metrics">
+    <div class="metric"><strong>0.930</strong><span>F1 — record linkage</span></div>
+    <div class="metric"><strong>+9 pts</strong><span>over baseline</span></div>
+    <div class="metric"><strong>M.Sc.</strong><span>Info Systems &amp; Web Tech</span></div>
+    <div class="metric"><strong>3</strong><span>shipped projects</span></div>
+  </div>
+  </div>
+
+  <div class="photo-wrap">
+    <img class="photo" src="photo.jpg" alt="Klouche Djedid Yacine"
+         onerror="this.outerHTML='&lt;div class=\'photo-fallback\'&gt;&lt;span&gt;KY&lt;/span&gt;&lt;/div&gt;'">
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="rv">
+  <div class="eyebrow">About</div>
+  <h2>Maths foundations,<br>engineering output.</h2>
+  <p class="lead" style="margin-bottom:26px">
+    I hold a Master's in Information Systems &amp; Web Technologies and a Bachelor's in Mathematics &amp; Computer Science
+    from Université Oran 1 Ahmed Ben Bella. That mix means I'm as comfortable reasoning about probability and
+    algorithms as I am shipping a Flutter app or a Dockerised FastAPI service. Based in Oran, Algeria.
+  </p>
+  <div class="two">
+    <div class="card">
+      <div class="skill-h"><span class="ico">🎓</span> Master's — SITW</div>
+      <p style="color:var(--muted);font-size:.92rem;margin-bottom:8px">Université Oran 1 Ahmed Ben Bella, Es-Senia · <span style="color:var(--c4);font-family:'JetBrains Mono',monospace;font-size:.8rem">2023 – 2026</span></p>
+      <p style="color:var(--muted);font-size:.92rem">Web-based information systems, software engineering, databases, distributed architectures, and full-stack web and mobile development. Thesis: a record linkage system for entity resolution.</p>
+    </div>
+    <div class="card">
+      <div class="skill-h"><span class="ico">📐</span> Licence — Maths &amp; CS</div>
+      <p style="color:var(--muted);font-size:.92rem;margin-bottom:8px">Université Oran 1 Ahmed Ben Bella, Es-Senia · <span style="color:var(--c4);font-family:'JetBrains Mono',monospace;font-size:.8rem">2019 – 2023</span></p>
+      <p style="color:var(--muted);font-size:.92rem">Analysis, algebra, probability and statistics alongside algorithms, data structures, programming, databases, and operating systems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="rv">
+  <div class="eyebrow">Technical skills</div>
+  <h2>The toolkit.</h2>
+  <p class="lead" style="margin-bottom:30px">What I reach for, grouped by where it lives in the stack.</p>
+  <div class="grid skills">
+    <div class="card">
+      <div class="skill-h"><span class="ico">🧠</span> Machine Learning</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span>
+        <span class="tag">MLflow</span><span class="tag">Optuna</span><span class="tag">pandas</span><span class="tag">NumPy</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="skill-h"><span class="ico">📱</span> Mobile &amp; Web</div>
+      <div class="tags">
+        <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span>
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="skill-h"><span class="ico">⚙️</span> Backend &amp; Data</div>
+      <div class="tags">
+        <span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">SQL</span>
+        <span class="tag">SQLAlchemy</span><span class="tag">SQLite</span><span class="tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="skill-h"><span class="ico">🛠️</span> Tools &amp; Languages</div>
+      <div class="tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span>
+        <span class="tag">Java</span><span class="tag">C</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="rv">
+  <div class="eyebrow">Selected work</div>
+  <h2>Projects.</h2>
+  <p class="lead" style="margin-bottom:30px">Three things I designed, built, and shipped end to end.</p>
+  <div class="grid projects">
+
+    <article class="card">
+      <div class="proj-head">
+        <h3 class="proj-title">Record Linkage System</h3>
+        <span class="proj-tag">Master's Thesis · PFE</span>
+      </div>
+      <p style="color:var(--muted);font-size:.94rem">Entity resolution across datasets containing misspellings, missing fields, and inconsistent formats.</p>
+      <div class="stack">
+        <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span>
+        <span class="chip">MLflow</span><span class="chip">Optuna</span><span class="chip">FastAPI</span><span class="chip">Docker</span>
+      </div>
+      <ul>
+        <li>Built the <b>full pipeline</b>: blocking and candidate generation, phonetic and string similarity features (Jaro-Winkler, Soundex), ML classification of record pairs, and graph-based clustering to resolve matches transitively.</li>
+        <li>Served through <b>FastAPI</b>, with MLflow tracking experiments and Optuna tuning the models.</li>
+      </ul>
+      <div class="result">▲ F1 0.930 vs 0.839 baseline — a nine-point improvement</div>
+    </article>
+
+    <article class="card">
+      <div class="proj-head">
+        <h3 class="proj-title">Travel Agency Application</h3>
+        <span class="proj-tag">Final Bachelor's Project</span>
+      </div>
+      <p style="color:var(--muted);font-size:.94rem">Cross-platform app for browsing hotels, managing reservations, and publishing promotional offers.</p>
+      <div class="stack">
+        <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span>
+      </div>
+      <ul>
+        <li>Separate <b>admin interface</b> for managing listings.</li>
+        <li><b>Firestore</b> handles offers and bookings; <b>Firebase Storage</b> backs admin image uploads.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="proj-head">
+        <h3 class="proj-title">To-Do List Application</h3>
+        <span class="proj-tag">Personal project</span>
+      </div>
+      <p style="color:var(--muted);font-size:.94rem">Task management with categories, priorities, completion tracking, search and filtering.</p>
+      <div class="stack">
+        <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">SQLite</span><span class="chip">Provider</span>
+      </div>
+      <ul>
+        <li>Fully functional <b>offline</b> via local SQLite storage.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="rv">
+  <div class="eyebrow">Experience</div>
+  <h2>Where I've worked.</h2>
+  <p class="lead" style="margin-bottom:34px">Roles outside engineering that taught me client communication, ownership, and how to move fast.</p>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-top">
+        <div class="tl-role">Store Manager &amp; Sales Representative</div>
+        <div class="tl-date">Mar – Jul 2026</div>
+      </div>
+      <div class="tl-org">Empreinte Store, Oran</div>
+      <ul>
+        <li>Secured and delivered the store's <b>largest B2B order — 2,000 custom-printed polo shirts</b> — managing the account from cold contact through to delivery.</li>
+        <li>Developed corporate clients through direct outreach to gym owners and business owners.</li>
+        <li>Built an <b>internal Excel tool</b> that replaced manual timekeeping and automated monthly attendance reporting.</li>
+        <li>Progressed from stockroom to sales to store management in <b>four months</b>.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-top">
+        <div class="tl-role">Architectural Design Assistant</div>
+        <div class="tl-date">2020 – 2025</div>
+      </div>
+      <div class="tl-org">Bureau d'étude, Oran</div>
+      <ul>
+        <li>2D/3D modelling and drafting for architectural projects, coordinating with technical teams on project files.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-top">
+        <div class="tl-role">Community Management Training</div>
+        <div class="tl-date">Mar – May 2022</div>
+      </div>
+      <div class="tl-org">El Anik, Oran</div>
+      <ul>
+        <li>Digital communication: social media management, content creation, audience analysis, and publication planning.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- LANGUAGES + STRENGTHS -->
+<section id="more" class="rv" style="padding-top:0">
+  <div class="two">
+    <div class="card">
+      <div class="skill-h"><span class="ico">🌍</span> Languages</div>
+      <div class="lang-row"><span>Arabic</span><span class="level">Native</span></div>
+      <div class="lang-row"><span>French</span><span class="level">C1</span></div>
+      <div class="lang-row"><span>English</span><span class="level">C1</span></div>
+      <div class="lang-row"><span>Spanish</span><span class="level">Basic</span></div>
+    </div>
+    <div class="card">
+      <div class="skill-h"><span class="ico">✦</span> Strengths &amp; interests</div>
+      <div class="tags" style="margin-bottom:16px">
+        <span class="tag">Client communication</span><span class="tag">Problem solving</span>
+        <span class="tag">Autonomy</span><span class="tag">Teamwork</span><span class="tag">Adaptability</span>
+      </div>
+      <p style="color:var(--muted);font-size:.88rem">Outside work: photography, programming, music, football.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="rv">
+  <div class="eyebrow">Contact</div>
+  <h2>Let's build something.</h2>
+  <p class="lead" style="margin:0 auto">
+    Open to remote opportunities in machine learning, backend, and mobile engineering.
+    The fastest way to reach me is email.
+  </p>
+  <div class="contact-grid">
+    <a class="cc" href="mailto:kloucheyassine@icloud.com">
+      <span class="cc-ico i-icloud"><svg viewBox="0 0 24 24"><path d="M22 4H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 2L12 12.2 2.4 6h19.2ZM2 18V7.4l9.5 6.1c.3.2.7.2 1 0L22 7.4V18H2Z"/></svg></span>
+      <span><small>Email — primary</small><b>kloucheyassine@icloud.com</b></span>
+    </a>
+    <a class="cc" href="mailto:nobicho2002@gmail.com">
+      <span class="cc-ico i-mail"><svg viewBox="0 0 24 24"><path d="M24 5.46v13.1a1.64 1.64 0 0 1-1.64 1.63h-3.27v-7.96L12 17.4l-7.09-5.17v7.96H1.64A1.64 1.64 0 0 1 0 18.55V5.46c0-.5.16-.9.44-1.2A1.6 1.6 0 0 1 1.64 3.8h.5L12 11.05 21.86 3.8h.5c.5 0 .9.16 1.2.46.28.3.44.7.44 1.2Z"/></svg></span>
+      <span><small>Gmail</small><b>nobicho2002@gmail.com</b></span>
+    </a>
+    <a class="cc" href="https://wa.me/213796253912" target="_blank" rel="noopener">
+      <span class="cc-ico i-wa"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.26-.47-2.4-1.48-.89-.8-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.62-.24-.37a9.78 9.78 0 0 1-1.5-5.23c0-5.4 4.42-9.8 9.84-9.8a9.8 9.8 0 0 1 9.83 9.81c0 5.4-4.42 9.82-9.84 9.82ZM20.5 3.49A11.75 11.75 0 0 0 12.05 0C5.57 0 .3 5.26.3 11.72c0 2.07.54 4.08 1.57 5.86L.2 24l6.57-1.72a11.8 11.8 0 0 0 5.28 1.34h.01c6.48 0 11.75-5.26 11.75-11.72a11.63 11.63 0 0 0-3.44-8.3Z"/></svg></span>
+      <span><small>WhatsApp</small><b>+213 796 253 912</b></span>
+    </a>
+    <a class="cc" href="https://github.com/klouche-yacine" target="_blank" rel="noopener">
+      <span class="cc-ico i-gh"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg></span>
+      <span><small>GitHub</small><b>klouche-yacine</b></span>
+    </a>
+    <a class="cc" href="https://linkedin.com/in/yacine-klouche" target="_blank" rel="noopener">
+      <span class="cc-ico i-li"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+      <span><small>LinkedIn</small><b>yacine-klouche</b></span>
+    </a>
+  </div>
+  <p style="color:var(--muted);font-size:.86rem;margin-top:22px">📍 Oran, Algeria</p>
+</section>
+
+<footer>
+  © <span id="yr"></span> Klouche Djedid Yacine · Built from scratch, no framework.
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.textContent = open ? '✕' : '☰';
+});
+menu.addEventListener('click', e => {
+  if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.textContent='☰'; burger.setAttribute('aria-expanded','false'); }
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.12, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
