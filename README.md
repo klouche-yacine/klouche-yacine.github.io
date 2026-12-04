@@ -2,7 +2,7 @@
 
 Personal portfolio site — **[klouche-yacine.github.io](https://klouche-yacine.github.io)**
 
-Developer working across web, mobile, and machine learning. Python, Flutter, FastAPI.
+Developer working across web, mobile, and machine learning. Python, PyTorch, Flutter.
 Master's in Information Systems & Web Technologies, Université Oran 1 Ahmed Ben Bella.
 
 ![Portfolio homepage](screenshots/hero.png)
@@ -28,14 +28,15 @@ Full page: [`screenshots/full-page.png`](screenshots/full-page.png)
 
 | Project | Context | Stack | Result |
 | :--- | :--- | :--- | :--- |
-| **Record Linkage System** | Master's thesis (PFE) | Python, PyTorch, scikit-learn, MLflow, Optuna, FastAPI, Docker | **F1 0.930** vs 0.839 baseline |
-| **Travel Agency Application** | Final bachelor's project | Flutter, Dart, Firebase | Cross-platform app + admin interface |
-| **To-Do List Application** | Personal project | Flutter, Dart, SQLite, Provider | Fully offline-capable |
+| **[Record Linkage System](https://github.com/klouche-yacine/Record-Linkage-PFE-)** | Master's thesis (PFE) | Python, PyTorch, scikit-learn, MLflow, Optuna, Gradio | **F1 0.922** vs 0.839 baseline |
+| **[Travel Agency Application](https://github.com/klouche-yacine/Application-agence-de-voyage)** | Final bachelor's project | Flutter, Dart, Firebase | Cross-platform app + admin interface |
+| **[To-Do List Application](https://github.com/klouche-yacine/App-To-Do-List)** | Personal project | Flutter, Dart, Material 3 | UI layer, persistence next |
 
-The record linkage engine covers the full pipeline: blocking and candidate generation,
-phonetic and string similarity features (Jaro-Winkler, Soundex), ML classification of
-record pairs, and graph-based clustering to resolve matches transitively — served
-through FastAPI, with MLflow tracking experiments and Optuna tuning the models.
+The record linkage project benchmarks 11 Siamese neural network encoders (CNN, LSTM,
+BiLSTM, GRU + attention, Transformer, phonetic hybrid, TF-IDF baseline) across 4 losses
+and 3 datasets: 44 runs tuned with Optuna and tracked with MLflow, with bootstrap
+confidence intervals, 6-fold CV, and a cross-domain test on DBLP–ACM data never seen in
+training. Two Gradio apps serve the results and a live matching interface with active learning.
 
 ## How it's built
 
